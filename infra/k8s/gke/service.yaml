@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stoic-minsky-f7c01ca305-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: stoic-minsky-f7c01ca305
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

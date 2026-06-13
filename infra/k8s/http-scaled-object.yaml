@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: stoic-minsky-f7c01ca305-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-589f77-coll-93bde4f9053d4be29a504b0cb99bca97/ # e.g. /infallible-naveen-... stoic-minsky-f7c01ca305/
+  scaleTargetRef:
+    name: stoic-minsky-f7c01ca305-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: stoic-minsky-f7c01ca305-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
